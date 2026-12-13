@@ -1,0 +1,56 @@
+Choosing between a workflow and an agent
+
+Now we look at how to choose between a workflow and an agent, and what problems come from choosing wrongly. Think of a line with the workflow at one end and the agent at the other. In between are orchestration and routing. If we can describe a problem with a flowchart, a workflow fits. We have to choose carefully, because a wrong choice makes the system harder to debug, costlier and more likely to break.
+
+One LLM call is enough: use it. Start simple and add complexity only when needed, since a simple solution is cheaper.
+Several calls are needed, with known steps: use a workflow.
+The LLM must use judgment and then take an action: use an agent.
+A well-defined task: the workflow wins. A task that isn't well defined, where the LLM must decide: the agent wins.
+
+Cost of choosing wrongly
+
+A workflow used where an agent was needed can't handle surprises, breaks sometimes, and needs constant code updates.
+An agent used where a workflow would do costs more, takes longer, uses more tokens, is harder to debug, and makes random calls, so its paths can go bad.
+
+The best systems often use both: workflows for the fixed, defined parts, and an agent for the flexible part.
+
+The agent loop
+
+The user gives an input, the LLM thinks, a tool is called, the result comes back, and then the task is done or the loop repeats. The loop follows three steps: perceive, reason, act.
+
+Perceive: take in the user's input, the tool results and the conversation history.
+Reason: decide what is needed, which tool to call, and with which parameters.
+Act: make a tool call, or give the final response.
+
+Five components of an agent
+
+Model: the LLM that thinks and gives the result.
+Memory: the context window, conversation history and tool-call history.
+System prompt: defines the agent's behavior.
+Orchestration loop: the whole cycle that runs the agent.
+Tools: without tools, it is only a chatbot. Tools give it functions it can use to act.
+
+Building an agent from these components makes it easier to debug.
+
+Planning inside an agent
+
+The agent thinks, acts, observes, and repeats. A good system prompt helps its planning, for example chain of thought: telling it to work step by step and to reason before every action or tool call.
+
+Planning failures
+
+Over-planning: it plans too much and repeats the same tool call.
+It ignores or doesn't accept the tool's result.
+Failed assumptions: it misreads the situation.
+
+How to guard against them
+
+Set a maximum number of iterations, and give clear instructions.
+Set a token budget.
+Use structured output. If we don't show the output format we want, the agent doesn't know it, so we define it.
+
+What I changed in the content
+
+"Precise, reason, act" should be perceive, reason, act. The first word was misheard in dictation.
+"Workflow and null" I read as "workflow and agent".
+"We can guarantee it" I changed to "guard against it". Limits reduce these failures, but they don't guarantee anything.
+Memory and system prompt: you listed the system prompt under memory and also as its own item, so I kept it as a separate fifth component.
